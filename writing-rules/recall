@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+# Print the writing rules with their (example, aligned) tuples. --json emits the nested schema.
+import json, sys, os
+d = os.path.dirname(os.path.abspath(__file__))
+rules = [json.loads(l) for l in open(os.path.join(d, 'rules.jsonl')) if l.strip()]
+exs = [json.loads(l) for l in open(os.path.join(d, 'examples.jsonl')) if l.strip()]
+want = [a for a in sys.argv[1:] if not a.startswith('--')]
+out = []
+for r in rules:
+    if want and r['rule_id'] not in want and r['name'] not in want:
+        continue
+    out.append({'rule_id': r['rule_id'], 'rulename': r['name'], 'detail': r['detail'],
+                'examples': [(e['example'], e['aligned']) for e in exs if e.get('rule_id', e.get('rule')) == r['rule_id']]})
+if '--json' in sys.argv:
+    print(json.dumps(out, ensure_ascii=False, indent=1)); sys.exit()
+dp = os.path.join(d, 'defects.jsonl')
+defects = [json.loads(l) for l in open(dp)] if os.path.exists(dp) else []
+if '--defects' in sys.argv:
+    for x in defects: print(f"{x['defect_id']}  {x['brief']} {x['version']}  rules {','.join(x['rule_ids'])}\n  wrong: {x['wrong']}\n  fix:   {x['fix']}\n")
+    sys.exit()
+for r in out:
+    print(f"{r['rule_id']}  {r['rulename']}\n  {r['detail']}")
+    for e, a in r['examples']:
+        print(f"  - bad:     {e}")
+        if a: print(f"    aligned: {a}")
+    print()
