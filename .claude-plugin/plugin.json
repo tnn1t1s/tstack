@@ -1,11 +1,24 @@
 {
   "name": "tstack",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "Playbooks, writing rules and evals for Claude Code, each change measured against a no-plugin baseline.",
   "author": {
     "name": "tnn1t1s"
   },
   "homepage": "https://github.com/tnn1t1s/tstack",
   "repository": "https://github.com/tnn1t1s/tstack",
-  "keywords": ["playbooks", "writing", "evals", "claude-code"]
+  "keywords": [
+    "playbooks",
+    "writing",
+    "evals",
+    "claude-code"
+  ],
+  "userConfig": {
+    "source_dir": {
+      "type": "string",
+      "title": "tstack source clone",
+      "description": "Absolute path of your git clone of tstack. The learn playbook edits this clone and opens a pull request from it; it never edits the installed copy.",
+      "required": false
+    }
+  }
 }
