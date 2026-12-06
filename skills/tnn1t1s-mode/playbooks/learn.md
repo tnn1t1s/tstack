@@ -14,7 +14,7 @@ Use after something in this session went wrong or went well in a way worth keepi
 4. Propose one change. Show the exact diff, the file it goes in, and the evidence from step 1 in one or two sentences. Ask the operator to approve, change or skip it. Write nothing until they approve.
 5. tstack is public. Before writing, read the change in full for private material: names of people or clients, hosts, paths, repository names, measured values from private work, credentials. Replace each with a placeholder or ask the operator how to handle it.
 6. When approved:
-   - If `<source clone>` is not set, stop with `Blocked by unset tstack source_dir on: learn`, followed by `claude plugin configure tstack@tstack`.
+   - If `<source clone>` is not set, stop with `Blocked by unset tstack source_dir on: learn`, followed by `/plugin configure tstack@tstack` (set `source_dir` to the clone's absolute path).
    - In `<source clone>`, check that `git status` is clean, then `git fetch` and branch from `origin/main`.
    - Apply the change. A new writing rule takes the next `W` id; existing lines in `rules.jsonl` and `examples.jsonl` are never edited.
    - Run the **pr** playbook. Put the incident from step 1 in the pull request's `## Why`.

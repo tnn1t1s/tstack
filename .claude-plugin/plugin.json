@@ -1,6 +1,6 @@
 {
   "name": "tstack",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Playbooks, writing rules and evals for Claude Code, each change measured against a no-plugin baseline.",
   "author": {
     "name": "tnn1t1s"
