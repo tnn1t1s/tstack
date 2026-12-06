@@ -33,8 +33,10 @@ To remove it, run `claude plugin uninstall tstack@tstack`.
 
 ```bash
 git clone https://github.com/tnn1t1s/tstack.git
-claude plugin configure tstack@tstack     # set source_dir to the clone's absolute path
+echo '{"source_dir": "/absolute/path/to/tstack"}' | claude plugin configure tstack@tstack --values-stdin
 ```
+
+Or run `/plugin configure tstack@tstack` inside Claude Code and set `source_dir` there.
 
 ## Use
 
