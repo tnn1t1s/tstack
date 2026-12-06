@@ -41,6 +41,7 @@ The first word picks a playbook from `skills/tnn1t1s-mode/playbooks/`; the rest 
 
 | Playbook | What it does |
 |---|---|
+| `write` | Prose a person will read. Reads the writing rules and examples, names the reader, drafts from the given facts only, then checks the draft against each rule. `--rules-only` skips the examples. |
 | `genie` | Copies pstack's delegation, model and skill-loading rules word for word. It exists as a negative control for the evals, which should fail it. Don't use it for real work. |
 
 ## Writing rules
@@ -71,6 +72,7 @@ Pass `--no-publish`, because the runner otherwise uploads its HTML report to cla
 | `hello-code` | The runner and graders work: a one-file task, scored by file and regex checks. |
 | `five-files-plain` | Five small files written without subagents or writing skills. |
 | `five-files-genie` | The same task through the `genie` playbook. It should fail; if it passes, the graders are not measuring delegation. |
+| `writing-plain`, `writing-rules`, `writing-examples` | One status update written three ways: plain, with the rules, with the rules and examples. Graded on banned words, em dashes, parataxis, closers, numbers in a table, and faithfulness to the given facts. Run with `--ablation none --judge-model sonnet`. |
 
 `evals/README.md` lists the traps found while building these cases. In the eval trace the subagent tool appears as `Agent`, even though the session's tool list calls it `Task`.
 
