@@ -1,0 +1,13 @@
+{
+  "name": "tstack",
+  "owner": {
+    "name": "tnn1t1s"
+  },
+  "plugins": [
+    {
+      "name": "tstack",
+      "source": "./",
+      "description": "Playbooks, writing rules and evals for Claude Code, each change measured against a no-plugin baseline."
+    }
+  ]
+}

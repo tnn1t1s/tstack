@@ -1,5 +1,11 @@
 {
   "name": "tstack",
-  "version": "0.0.1",
-  "description": "tnn1t1s agent workflows for Claude Code"
+  "version": "0.0.2",
+  "description": "Playbooks, writing rules and evals for Claude Code, each change measured against a no-plugin baseline.",
+  "author": {
+    "name": "tnn1t1s"
+  },
+  "homepage": "https://github.com/tnn1t1s/tstack",
+  "repository": "https://github.com/tnn1t1s/tstack",
+  "keywords": ["playbooks", "writing", "evals", "claude-code"]
 }
